@@ -1,0 +1,264 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #ffeef4;
+  color: #3d1626;
+  font-family: Arial, sans-serif;
+}
+
+.hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 50px 20px 70px;
+  position: relative;
+  overflow-x: hidden;
+
+  background:
+    linear-gradient(
+      rgba(255, 240, 245, 0.15),
+      rgba(255, 225, 236, 0.25)
+    ),
+    url("roses.png") center / cover no-repeat fixed;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.55) 10%,
+    rgba(255, 210, 226, 0.1) 100%
+  );
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 950px;
+  animation: appear 1.2s ease;
+}
+
+.heart {
+  font-size: 65px;
+  color: #e03a7a;
+  display: inline-block;
+  animation: pulse 2s infinite;
+  text-shadow: 0 2px 12px rgba(255, 255, 255, 0.9);
+}
+
+.small {
+  color: #9e4368;
+  letter-spacing: 5px;
+  font-size: 12px;
+  margin: 20px 0;
+  font-weight: bold;
+  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9);
+}
+
+h1 {
+  font-size: clamp(35px, 6vw, 75px);
+  line-height: 1.2;
+  color: #3d1626;
+  text-shadow: 0 2px 18px rgba(255, 255, 255, 0.95);
+}
+
+h1 span {
+  color: #d1286b;
+}
+
+.subtitle {
+  color: #4f1f34;
+  font-size: 18px;
+  margin: 30px 0;
+  font-weight: 500;
+  text-shadow: 0 1px 12px rgba(255, 255, 255, 0.95);
+}
+
+/* Контейнер для ряда кнопок */
+.buttons-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+button {
+  background: linear-gradient(90deg, #ff6b9e, #e03a7a);
+  color: white;
+  border: none;
+  border-radius: 40px;
+  padding: 16px 28px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 8px 20px rgba(224, 58, 122, 0.35);
+}
+
+button:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 12px 28px rgba(224, 58, 122, 0.55);
+}
+
+/* Выдвигающиеся текстовые карточки */
+.text-box {
+  display: none;
+  max-width: 680px;
+  margin: 28px auto 0;
+  padding: 25px 30px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  border-radius: 24px;
+  border: 2px solid rgba(255, 107, 158, 0.4);
+  box-shadow: 0 12px 30px rgba(224, 58, 122, 0.18);
+  color: #4a1c30;
+  font-size: 18px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.text-box.show {
+  display: block;
+  animation: appear 0.5s ease;
+}
+
+.text-box p {
+  margin-bottom: 14px;
+}
+
+.text-box p:last-child {
+  margin-bottom: 0;
+}
+
+/* Галерея из 6 фотографий */
+.gallery {
+  display: none;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 35px;
+  width: 100%;
+}
+
+.gallery.show {
+  display: grid;
+  animation: appear 0.8s ease;
+}
+
+.gallery img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 25px rgba(224, 58, 122, 0.25);
+  transition: transform 0.3s ease;
+}
+
+.gallery img:hover {
+  transform: scale(1.04);
+}
+
+.close-btn {
+  display: none;
+  margin-top: 25px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #d1286b;
+  border: 2px solid #ff6b9e;
+  padding: 12px 28px;
+  font-size: 14px;
+  box-shadow: 0 5px 15px rgba(224, 58, 122, 0.15);
+}
+
+.close-btn:hover {
+  background: #ff6b9e;
+  color: white;
+}
+
+.close-btn.show {
+  display: inline-block;
+  animation: appear 0.5s ease;
+}
+
+.footer {
+  position: absolute;
+  bottom: 20px;
+  left: 25px;
+  color: #7d3150;
+  font-weight: 500;
+  z-index: 1;
+  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@media (max-width: 768px) {
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .gallery img {
+    height: 190px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    background-attachment: scroll;
+  }
+
+  h1 {
+    font-size: 36px;
+  }
+
+  .subtitle {
+    font-size: 15px;
+  }
+
+  .small {
+    letter-spacing: 3px;
+  }
+
+  .buttons-row {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .buttons-row button {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .text-box {
+    padding: 20px;
+    font-size: 16px;
+  }
+}
